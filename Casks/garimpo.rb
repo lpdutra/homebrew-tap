@@ -1,6 +1,6 @@
 cask "garimpo" do
-  version "2.0.0"
-  sha256 "a3a96c72b97759783a246cf260a790eb902fa9a5bb160bc15f76525bec16b7b2"
+  version "2.1.0"
+  sha256 "636c35fa07350ac4eb0965fae3b688429d3a850ba9012c9bbb51b20a5bf4bacd"
 
   url "https://github.com/lpdutra/Garimpo_Search_Tool/releases/download/v#{version}/Garimpo-#{version}-macos-arm64.zip"
   name "Garimpo"

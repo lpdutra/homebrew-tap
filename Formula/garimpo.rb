@@ -1,8 +1,8 @@
 class Garimpo < Formula
   desc "Fast, light file search and replace"
   homepage "https://github.com/lpdutra/Garimpo_Search_Tool"
-  url "https://github.com/lpdutra/Garimpo_Search_Tool/archive/refs/tags/v2.0.0.tar.gz"
-  sha256 "e490f83c2f8b30c73f2a1e769fdedb2b34ec64373eb3bba037cf5b0e5532f2b5"
+  url "https://github.com/lpdutra/Garimpo_Search_Tool/archive/refs/tags/v2.1.0.tar.gz"
+  sha256 "594b93bcb20f01a3663db16ae43cb9fa9327baea89db1bf13de04cd1951b03db"
   head "https://github.com/lpdutra/Garimpo_Search_Tool.git", branch: "main"
 
   depends_on "cmake" => :build
