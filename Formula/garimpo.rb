@@ -7,11 +7,11 @@ class Garimpo < Formula
 
   bottle do
     root_url "https://github.com/lpdutra/homebrew-tap/releases/download/garimpo-2.3.0"
-    rebuild 1
-    sha256 cellar: :any, arm64_tahoe:   "a01266cc7d2de475379a67c74d609460a2c6736c22c91e736e55884e1378bc89"
-    sha256 cellar: :any, arm64_sequoia: "4b89d3b2bbef55f049aeacb043a1ac8a617cbd330d0b3e562545b49da4fd27ee"
-    sha256 cellar: :any, arm64_linux:   "63881b23631cf3de26355c55b2c95bb7bfdb4054bb50eac81a4b557ce236a9e6"
-    sha256 cellar: :any, x86_64_linux:  "a3acd88863b4f818ae37a59e40fd89c1cf6acb8bea972a598b3c9def8509e309"
+    rebuild 2
+    sha256 cellar: :any, arm64_tahoe:   "dbae8a2b48cfc93085e291eb9522c6d896d59d09e3fe47c3cf80dcae940e70e2"
+    sha256 cellar: :any, arm64_sequoia: "1d773898fe0d2e917e1a07f1da0578e90291524b51057d293ea2406eee96b180"
+    sha256 cellar: :any, arm64_linux:   "78e4638a6b70b0ea6bde2fde25f8bbfe8863d8a0670fcdc8a44d82ad3501b111"
+    sha256 cellar: :any, x86_64_linux:  "1bf904df82cda32ac852781cb17b7116c68a64a3ce49a1fe0286b4b563790ee8"
   end
 
   depends_on "cmake" => :build

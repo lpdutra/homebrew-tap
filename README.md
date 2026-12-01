@@ -15,5 +15,6 @@ Homebrew may ask you to trust the tap before installing a formula from it: `brew
 
 Bottles (prebuilt packages) are made by the **Bottles** workflow in the Actions tab: run it after a
 formula update, then commit the formula it keeps as an artifact, which has the new `bottle do` block.
+When the version changes, remove the old `bottle do` block in the same commit as the new version.
 
 Garimpo is a fast, light file search and replace tool: <https://github.com/lpdutra/Garimpo_Search_Tool>
