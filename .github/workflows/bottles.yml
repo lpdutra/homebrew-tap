@@ -1,0 +1,97 @@
+name: Bottles
+
+# Builds bottles (prebuilt packages) of a formula so `brew install` does not have to compile it.
+# The bottles are attached to a release of this repository named <formula>-<version>; the formula
+# with its new bottle block is kept as an artifact of the run, to be committed to the tap.
+on:
+  workflow_dispatch:
+    inputs:
+      formula:
+        description: Formula to bottle
+        default: garimpo
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  bottle:
+    name: Bottle (${{ matrix.runner }})
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm, macos-14, macos-15, macos-15-intel]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_INSTALL_CLEANUP: 1
+    steps:
+      - name: Set up Homebrew
+        uses: Homebrew/actions/setup-homebrew@main
+
+      - name: Build
+        run: brew install --build-bottle "lpdutra/tap/${{ inputs.formula }}"
+
+      - name: Test
+        run: brew test "lpdutra/tap/${{ inputs.formula }}"
+
+      - name: Bottle
+        run: |
+          name="${{ inputs.formula }}"
+          version="$(brew info --json=v2 "lpdutra/tap/$name" | jq -r '.formulae[0].versions.stable')"
+          brew bottle --json --root-url="https://github.com/${{ github.repository }}/releases/download/$name-$version" \
+            "lpdutra/tap/$name"
+          # brew writes "name--version…" locally; the release asset is named "name-version…".
+          for json in ./*.bottle.json; do
+            local_file="$(jq -r '.[].bottle.tags[].local_filename' "$json")"
+            file="$(jq -r '.[].bottle.tags[].filename' "$json")"
+            mv "$local_file" "$file"
+          done
+          ls -la ./*.bottle.*
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: bottle-${{ matrix.runner }}
+          path: ./*.bottle.*
+
+  publish:
+    name: Publish
+    needs: bottle
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Set up Homebrew
+        id: brew
+        uses: Homebrew/actions/setup-homebrew@main
+
+      - uses: actions/download-artifact@v5
+        with:
+          pattern: bottle-*
+          path: bottles
+          merge-multiple: true
+
+      - name: Upload the bottles to a release
+        run: |
+          name="${{ inputs.formula }}"
+          version="$(brew info --json=v2 "lpdutra/tap/$name" | jq -r '.formulae[0].versions.stable')"
+          tag="$name-$version"
+          ls -la bottles
+          gh release view "$tag" -R "${{ github.repository }}" >/dev/null 2>&1 ||
+            gh release create "$tag" -R "${{ github.repository }}" --title "$name $version bottles" \
+              --notes "Prebuilt packages of $name $version, installed by \`brew install lpdutra/tap/$name\`."
+          gh release upload "$tag" -R "${{ github.repository }}" --clobber bottles/*.tar.gz
+
+      - name: Write the bottle block
+        run: |
+          brew bottle --merge --write --no-commit bottles/*.json
+          cp "$(brew --repository lpdutra/tap)/Formula/${{ inputs.formula }}.rb" .
+          cat "${{ inputs.formula }}.rb"
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: formula
+          path: ${{ inputs.formula }}.rb
