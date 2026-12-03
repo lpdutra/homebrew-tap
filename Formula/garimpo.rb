@@ -5,6 +5,15 @@ class Garimpo < Formula
   sha256 "2e92ebdc3934f65e965db52f4f1632ef71add52d69120dbf7fcc54fd3f5af34d"
   head "https://github.com/lpdutra/Garimpo_Search_Tool.git", branch: "main"
 
+  bottle do
+    root_url "https://github.com/lpdutra/homebrew-tap/releases/download/garimpo-2.3.2"
+    rebuild 1
+    sha256 cellar: :any, arm64_tahoe:   "158e07b08b6e890fcbc8d820dc9148d4fd4c99401bf03d1e3de6d34208157e5a"
+    sha256 cellar: :any, arm64_sequoia: "613b203e24ab905f90470d16b863b1bf200d1a02689f7356658b5b11d8486f49"
+    sha256 cellar: :any, arm64_linux:   "efc7fda33995700c689580dd51a74df34134460c22d6e0a23e4e8020b55c9150"
+    sha256 cellar: :any, x86_64_linux:  "cc319bbd54d1c5b9d0e2915e4ec20980f925bff0866337e41f16433cf1a378df"
+  end
+
   depends_on "cmake" => :build
   depends_on "ninja" => :build
   depends_on "qtbase"
